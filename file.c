@@ -1,0 +1,29 @@
+#include<stdio.h>
+#include<string.h>
+
+int main(){
+    
+    FILE *fp;
+    char s[100];
+    char c;
+
+    fp=fopen("test.txt","w");
+    fputs("Hello World",fp);
+    fputc('f',fp);
+    fclose(fp);
+
+    fp=fopen("test.txt","r");
+    fgets(s,6,fp);
+    printf("%s",s);
+    fclose(fp);
+
+    fp=fopen("test.txt","a");
+    fputs("Hi I am c",fp);
+    fclose(fp);
+
+    fp=fopen("test.txt","r+");
+    fseek(fp,0,SEEK_SET);
+    fprintf(fp,"New");
+    fclose(fp);
+    
+}
